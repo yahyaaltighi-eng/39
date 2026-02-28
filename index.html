@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الشهادات - إصدار الوثائق الطلابية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .doc-font {
+            font-family: 'Amiri', serif;
+        }
+        .ui-font {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* إعدادات الطباعة */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            body {
+                margin: 0;
+                background: white;
+            }
+            .print-hidden {
+                display: none !important;
+            }
+            .print-area {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 10mm !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .print-exact {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* خلفية مربعات صغيرة لعنوان الشهادة لتطابق الصورة */
+        .pattern-bg {
+            background-color: #f3f4f6;
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+    </style>
+</head>
+<body class="ui-font text-gray-800">
+    <div id="app" class="min-h-screen bg-gray-50 flex flex-col md:flex-row">
+        <!-- شريط الأدوات الجانبي (لوحة التحكم) - يختفي عند الطباعة -->
+        <div class="print-hidden w-full md:w-1/3 lg:w-1/4 bg-white border-l border-gray-200 shadow-sm p-6 overflow-y-auto h-screen sticky top-0">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900">منظومة الشهادات</h1>
+                    <p class="text-sm text-gray-500">إصدار الوثائق الطلابية</p>
+                </div>
+            </div>
+
+            <form class="space-y-5" id="certificateForm">
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">نوع المستند</label>
+                    <select 
+                        id="docType"
+                        class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    >
+                        <option value="إثبات مستوى">إثبات مستوى</option>
+                        <option value="حسن سيرة وسلوك">حسن سيرة وسلوك</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">اسم الطالب (رباعي)</label>
+                    <input 
+                        type="text" 
+                        id="studentName"
+                        placeholder="مثال: أحمد محمد علي محمود"
+                        class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">مراقبة التربية والتعليم</label>
+                    <input 
+                        type="text" 
+                        id="educationOffice"
+                        value="شؤون التربية والتعليم - سلوق"
+                        class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">اسم المدرسة</label>
+                    <input 
+                        type="text" 
+                        id="schoolName"
+                        value="عبدالرحمن الغافقي للتعليم الأساسي"
+                        class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    />
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">الصف</label>
+                        <select 
+                            id="grade"
+                            class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                        >
+                            <option value="الأول">الأول</option>
+                            <option value="الثاني">الثاني</option>
+                            <option value="الثالث">الثالث</option>
+                            <option value="الرابع">الرابع</option>
+                            <option value="الخامس">الخامس</option>
+                            <option value="السادس">السادس</option>
+                            <option value="السابع">السابع</option>
+                            <option value="الثامن">الثامن</option>
+                            <option value="التاسع" selected>التاسع</option>
+                            <option value="الأول ثانوي">الأول ثانوي</option>
+                            <option value="الثاني ثانوي أدبي">الثاني ثانوي أدبي</option>
+                            <option value="الثاني ثانوي علمي">الثاني ثانوي علمي</option>
+                            <option value="الثالث ثانوي أدبي">الثالث ثانوي أدبي</option>
+                            <option value="الثالث ثانوي علمي">الثالث ثانوي علمي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">العام الدراسي</label>
+                        <input 
+                            type="text" 
+                            id="academicYear"
+                            value="2025 / 2026"
+                            class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-center"
+                            dir="ltr"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">يعتمد مدير المدرسة</label>
+                    <input 
+                        type="text" 
+                        id="principalName"
+                        value="علي محمد بوضياء"
+                        class="w-full border border-gray-300 rounded-md p-2.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    />
+                </div>
+
+                <button 
+                    type="button"
+                    id="printBtn"
+                    class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md flex items-center justify-center gap-2 transition-colors"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    طباعة المستند
+                </button>
+            </form>
+        </div>
+
+        <!-- منطقة عرض النموذج والمحاكاة للطباعة -->
+        <div class="flex-1 overflow-y-auto flex justify-center items-start p-4 md:p-8 bg-gray-200">
+            <div class="print-area w-[210mm] min-h-[297mm] bg-white shadow-xl flex flex-col items-center p-12 mx-auto relative border border-gray-300">
+                
+                <!-- الإطار الخارجي الرفيع للورقة -->
+                <div class="absolute inset-4 border border-gray-600 pointer-events-none"></div>
+
+                <!-- الترويسة (Header) -->
+                <div class="text-center doc-font leading-relaxed mt-6 mb-8 w-full">
+                    <h2 class="text-2xl font-bold mb-1">دولة ليبيا</h2>
+                    <h3 class="text-xl font-bold mb-1">وزارة التربية والتعليم - <span id="headerEducationOffice">شؤون التربية والتعليم - سلوق</span></h3>
+                    <h4 class="text-xl font-bold">مدرسة <span id="headerSchoolName">عبدالرحمن الغافقي للتعليم الأساسي</span></h4>
+                </div>
+
+                <!-- عنوان الشهادة والمربع المظلل -->
+                <div class="w-full flex justify-center mb-8 mt-2">
+                    <div 
+                        class="pattern-bg print-exact border-2 border-black py-2 px-16 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                    >
+                        <h1 class="doc-font text-2xl font-bold tracking-wide" id="docTypeDisplay">
+                            إثبات مستوى
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- معلومات الطباعة (التاريخ والوقت) -->
+                <div class="w-full flex justify-end px-4 mb-8">
+                    <div class="doc-font text-lg flex flex-col items-start min-w-[200px]" dir="rtl">
+                        <div class="flex justify-between w-full mb-1">
+                            <span class="font-bold whitespace-nowrap ml-2">تاريخ الطباعة :</span>
+                            <span class="border-b border-dotted border-black px-2 flex-grow text-left font-sans" dir="ltr" id="printDate">2026/02/28</span>
+                        </div>
+                        <div class="flex justify-between w-full">
+                            <span class="font-bold whitespace-nowrap ml-2">وقت الطباعة :</span>
+                            <span class="border-b border-dotted border-black px-2 flex-grow text-left font-sans" dir="ltr" id="printTime">02:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التحية -->
+                <div class="w-full px-8 mb-8 text-right doc-font">
+                    <h3 class="text-2xl font-bold">إلى من يهمه الأمر ، ، ،</h3>
+                </div>
+
+                <!-- نص الشهادة -->
+                <div class="w-full px-8 doc-font text-2xl leading-[3rem] text-justify flex flex-col gap-6">
+                    <div class="flex items-end flex-wrap">
+                        <span class="ml-2">تشهد إدارة المدرســــــة بــــأن الطالب :</span>
+                        <span class="flex-grow border-b border-dashed border-black px-4 text-center font-bold min-w-[200px]" id="displayStudentName">
+                            ---
+                        </span>
+                    </div>
+
+                    <div class="flex items-end flex-wrap justify-between">
+                        <span class="ml-2">من ضمن طلبة الصف :</span>
+                        <span class="flex-grow border-b border-dashed border-black px-4 text-center font-bold max-w-[250px] mx-2" id="displayGrade">
+                            التاسع
+                        </span>
+                        <span class="mx-2">للعام الدراسي :</span>
+                        <span class="flex-grow border-b border-dashed border-black px-4 text-center font-bold font-sans" dir="ltr" id="displayAcademicYear">
+                            2025 / 2026
+                        </span>
+                    </div>
+
+                    <div class="text-center mt-6" id="certificateText">
+                        <span>أعطيت له هذه الشهادة بناءً على طلبه لاستعمالها فيما يخوله له القانون</span>
+                    </div>
+                </div>
+
+                <!-- التوقيعات -->
+                <div class="w-full px-12 flex justify-start mt-24 mb-12 doc-font">
+                    <div class="flex flex-col items-center w-64">
+                        <span class="text-xl font-bold mb-4">يعتمد مدير المدرسة</span>
+                        <span class="w-full border-b border-dotted border-black text-center text-xl font-bold pb-1" id="displayPrincipalName">
+                            علي محمد بوضياء
+                        </span>
+                    </div>
+                </div>
+
+                <!-- التذييل والملاحظات -->
+                <div class="absolute bottom-16 w-full px-12 flex flex-col items-center gap-6 doc-font">
+                    <div class="w-full text-right">
+                        <span class="text-lg font-bold">- أي كشط أو تغيير في هذه الشهادة تعتبر ملغاة</span>
+                    </div>
+                    
+                    <div class="border border-black py-1 px-12 text-center print-exact w-auto bg-white">
+                        <span class="text-lg">جميع الحقوق محفوظة لمنظومة شؤون الطلبة والامتحانات</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قائمة الصفوف الدراسية
+        const grades = [
+            'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 
+            'السابع', 'الثامن', 'التاسع', 
+            'الأول ثانوي', 
+            'الثاني ثانوي أدبي', 'الثاني ثانوي علمي', 
+            'الثالث ثانوي أدبي', 'الثالث ثانوي علمي'
+        ];
+
+        // الحصول على العناصر
+        const docTypeInput = document.getElementById('docType');
+        const studentNameInput = document.getElementById('studentName');
+        const educationOfficeInput = document.getElementById('educationOffice');
+        const schoolNameInput = document.getElementById('schoolName');
+        const gradeInput = document.getElementById('grade');
+        const academicYearInput = document.getElementById('academicYear');
+        const principalNameInput = document.getElementById('principalName');
+        const printBtn = document.getElementById('printBtn');
+
+        // عناصر العرض
+        const docTypeDisplay = document.getElementById('docTypeDisplay');
+        const displayStudentName = document.getElementById('displayStudentName');
+        const headerEducationOffice = document.getElementById('headerEducationOffice');
+        const headerSchoolName = document.getElementById('headerSchoolName');
+        const displayGrade = document.getElementById('displayGrade');
+        const displayAcademicYear = document.getElementById('displayAcademicYear');
+        const displayPrincipalName = document.getElementById('displayPrincipalName');
+        const certificateText = document.getElementById('certificateText');
+        const printDateElement = document.getElementById('printDate');
+        const printTimeElement = document.getElementById('printTime');
+
+        // دالة تحديث التاريخ والوقت
+        function updateDateTime() {
+            const now = new Date();
+            
+            // تنسيق التاريخ YYYY/MM/DD
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            printDateElement.textContent = `${year}/${month}/${day}`;
+
+            // تنسيق الوقت AM/PM HH:MM
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            printTimeElement.textContent = `${ampm} ${String(hours).padStart(2, '0')}:${minutes}`;
+        }
+
+        // دالة تحديث العرض
+        function updateDisplay() {
+            docTypeDisplay.textContent = docTypeInput.value;
+            displayStudentName.textContent = studentNameInput.value || '---';
+            headerEducationOffice.textContent = educationOfficeInput.value;
+            headerSchoolName.textContent = schoolNameInput.value;
+            displayGrade.textContent = gradeInput.value;
+            displayAcademicYear.textContent = academicYearInput.value;
+            displayPrincipalName.textContent = principalNameInput.value;
+
+            // تحديث نص الشهادة بناءً على النوع
+            if (docTypeInput.value === 'إثبات مستوى') {
+                certificateText.innerHTML = '<span>أعطيت له هذه الشهادة بناءً على طلبه لاستعمالها فيما يخوله له القانون</span>';
+            } else {
+                certificateText.innerHTML = '<span>وأنه كان حسن السيرة والسلوك طيلة فترة دراسته بالمدرسة، وأعطيت له هذه الشهادة بناءً على طلبه.</span>';
+            }
+        }
+
+        // إضافة مستمعي الأحداث
+        docTypeInput.addEventListener('change', updateDisplay);
+        studentNameInput.addEventListener('input', updateDisplay);
+        educationOfficeInput.addEventListener('input', updateDisplay);
+        schoolNameInput.addEventListener('input', updateDisplay);
+        gradeInput.addEventListener('change', updateDisplay);
+        academicYearInput.addEventListener('input', updateDisplay);
+        principalNameInput.addEventListener('input', updateDisplay);
+
+        // زر الطباعة
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        // تحديث التاريخ والوقت عند التحميل
+        updateDateTime();
+        const interval = setInterval(updateDateTime, 60000); // تحديث الوقت كل دقيقة
+
+        // تحديث العرض الأولي
+        updateDisplay();
+    </script>
+</body>
+</html>
